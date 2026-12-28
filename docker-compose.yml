@@ -1,0 +1,23 @@
+# Only the scores-api part. arcade-web is added by its owner.
+services:
+  scores-api:
+    build: ./scores-api
+    expose:
+      - "3000"
+    volumes:
+      - scores-data:/data   # used by the storage owner's code
+    networks:
+      - arcade-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  scores-data:
+
+networks:
+  arcade-net:
+    driver: bridge

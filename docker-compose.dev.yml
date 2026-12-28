@@ -1,0 +1,5 @@
+# Development only: reach the API directly from this computer, without Nginx.
+services:
+  scores-api:
+    ports:
+      - "127.0.0.1:3000:3000"

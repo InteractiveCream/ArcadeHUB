@@ -36,5 +36,7 @@ jobs:
         if: github.event_name == 'push'
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-          docker build -t ghcr.io/interactivecream/scores-api:latest ./scores-api
-          docker push ghcr.io/interactivecream/scores-api:latest
+          IMAGE=ghcr.io/interactivecream/scores-api
+          docker build -t $IMAGE:v${{ github.run_number }} -t $IMAGE:latest ./scores-api
+          docker push $IMAGE:v${{ github.run_number }}
+          docker push $IMAGE:latest
